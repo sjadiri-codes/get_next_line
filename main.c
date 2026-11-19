@@ -8,7 +8,13 @@ int main()
 	char	*line;
 	int		fd1;
 
-	fd1 = open("file2.txt", O_RDONLY);	
+	//int fd = open("foo.txt", O_CREAT | O_RDONLY);
+	//int ret = write(fd, "hello", 5);
+	//printf("%d\n", ret);
+
+
+	//fd1 = open("big_line_no_nl.txt", O_RDONLY);
+	fd1 = open("large_file.txt", O_RDONLY);
 	while (1)
 	{
 		line = get_next_line(fd1);
