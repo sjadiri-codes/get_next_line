@@ -13,8 +13,24 @@ int main()
 	//printf("%d\n", ret);
 
 
+
+	/*
+	int fd_dup;
+	fd1 = open("file.txt", O_RDONLY);
+
+	int i = 0;
+	while (i < 1024)
+	{
+		fd_dup = dup(fd1);
+		printf("%d\n", fd_dup);
+		i++;
+		if (fd_dup == -1)
+			printf("fail\n");
+	}*/
+
+
 	//fd1 = open("big_line_no_nl.txt", O_RDONLY);
-	fd1 = open("large_file.txt", O_RDONLY);
+	fd1 = open("file.txt", O_RDONLY);
 	while (1)
 	{
 		line = get_next_line(fd1);
@@ -26,7 +42,6 @@ int main()
 		else
 			break;
 	}
-
 	close(fd1);
 	return (0);
 }

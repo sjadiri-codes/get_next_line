@@ -28,9 +28,8 @@ typedef struct s_track
 	ssize_t	bytes_read;
 }	t_track;
 
-int		check_new_line(t_track st);
 size_t	ft_strlen(const char *str);
-ssize_t	get_len_until_newline(t_track st);
+ssize_t	get_len_until_newline(t_track *st);
 char	*strjoin(char *new, char *line, t_track *st);
 char	*append_to_line(char *line, t_track *st);
 char	*get_next_line(int fd);

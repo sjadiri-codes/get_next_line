@@ -31,7 +31,6 @@ char	*get_next_line(int fd)
 				return (line);
 			st.pos = 0;
 		}
-		st.buff_has_newline = check_new_line(st);
 		line = append_to_line(line, &st);
 		if (st.buff_has_newline || !line)
 			break ;

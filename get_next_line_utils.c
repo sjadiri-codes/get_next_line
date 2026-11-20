@@ -12,20 +12,6 @@
 
 #include "get_next_line.h"
 
-int	check_new_line(t_track st)
-{
-	ssize_t	i;
-
-	i = st.pos;
-	while (i < st.bytes_read)
-	{
-		if (st.buffer[i] == '\n')
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
 size_t	ft_strlen(const char *str)
 {
 	size_t	len;
@@ -36,20 +22,25 @@ size_t	ft_strlen(const char *str)
 	return (len);
 }
 
-ssize_t	get_len_until_newline(t_track st)
+ssize_t	get_len_until_newline(t_track *st)
 {
 	ssize_t	i;
 	ssize_t	len;
 
-	i = st.pos;
+	i = st->pos;
 	len = 0;
-	while (i < st.bytes_read && st.buffer[i] != '\n')
+	while (i < st->bytes_read && st->buffer[i] != '\n')
 	{
 		i++;
 		len++;
 	}
-	if (i != st.bytes_read && st.buffer[i] == '\n')
+	if (i != st->bytes_read && st->buffer[i] == '\n')
+	{
+		st->buff_has_newline = 1;
 		len++;
+	}
+	else
+		st->buff_has_newline = 0;
 	return (len);
 }
 
@@ -71,8 +62,11 @@ char	*strjoin(char *new, char *line, t_track *st)
 	}
 	while (i < st->bytes_read && st->buffer[i] != '\n')
 		new[j++] = st->buffer[i++];
-	if (i != st->bytes_read && st->buffer[i++] == '\n')
+	if (st->buff_has_newline)
+	{
 		new[j++] = '\n';
+		i++;
+	}
 	new[j] = '\0';
 	st->pos = i;
 	return (new);
@@ -88,7 +82,7 @@ char	*append_to_line(char *line, t_track *st)
 		len_line = 0;
 	else
 		len_line = ft_strlen(line);
-	len_append = get_len_until_newline(*st);
+	len_append = get_len_until_newline(st);
 	new = malloc(len_line + len_append + 1);
 	if (!new)
 	{
