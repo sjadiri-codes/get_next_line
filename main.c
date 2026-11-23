@@ -31,8 +31,6 @@ int main()
 	}*/
 
 
-
-
 	/*
 	int fd =  open("file.txt", O_RDONLY);
 	
@@ -40,9 +38,10 @@ int main()
 
 	printf("%d\n", ret);*/
 
+	fd1 = open("file.txt", O_RDONLY);
 	while (1)
 	{
-		line = get_next_line(3);
+		line = get_next_line(fd1);
 		if (line)
 		{
 			printf("%s", line);
