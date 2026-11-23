@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <fcntl.h>
-#include "get_next_line.h"
+// #include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 
 int main()
 {
 	char	*line;
 	int		fd1;
+	int		fd2;
 
 	//int fd = open("foo.txt", O_CREAT | O_RDONLY);
 	//int ret = write(fd, "hello", 5);
@@ -29,19 +31,27 @@ int main()
 	}*/
 
 
-	//fd1 = open("big_line_no_nl.txt", O_RDONLY);
-	fd1 = open("file.txt", O_RDONLY);
+
+
+	/*
+	int fd =  open("file.txt", O_RDONLY);
+	
+	int ret = read(fd, NULL, 10);
+
+	printf("%d\n", ret);*/
+
 	while (1)
 	{
-		line = get_next_line(fd1);
+		line = get_next_line(3);
 		if (line)
 		{
 			printf("%s", line);
 			free(line);
 		}
-		else
+		if (!line)
 			break;
 	}
+
 	close(fd1);
 	return (0);
 }

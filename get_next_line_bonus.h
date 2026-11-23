@@ -13,8 +13,6 @@
 #ifndef GET_NEXT_LINE_BONUS_H
 # define GET_NEXT_LINE_BONUS_H
 
-# define MAX_FD 1024
-
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1337
 # endif
@@ -24,7 +22,7 @@
 
 typedef struct s_track
 {
-	char	buffer[BUFFER_SIZE];
+	char	*buffer;
 	ssize_t	pos;
 	int		buff_has_newline;
 	ssize_t	bytes_read;
