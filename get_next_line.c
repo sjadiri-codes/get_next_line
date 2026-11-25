@@ -12,6 +12,17 @@
 
 #include "get_next_line.h"
 
+static char	*check_read(t_track *st, char *line)
+{
+	st->pos = 0;
+	st->buff_has_newline = 0;
+	if (st->bytes_read == 0)
+		return (line);
+	st->bytes_read = 0;
+	free(line);
+	return (NULL);
+}
+
 char	*get_next_line(int fd)
 {
 	static t_track	st;
@@ -28,7 +39,7 @@ char	*get_next_line(int fd)
 		{
 			st.bytes_read = read(fd, st.buffer, BUFFER_SIZE);
 			if (st.bytes_read <= 0)
-				return (line);
+				return (check_read(&st, line));
 			st.pos = 0;
 		}
 		line = append_to_line(line, &st);
